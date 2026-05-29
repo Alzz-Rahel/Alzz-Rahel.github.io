@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alzz Rahel - 软件工程师 | AI分析师</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #a78bfa;
+    --green: #4ade80;
+    --orange: #fb923c;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg); color: var(--text); line-height:1.7;
+  }
+  a { color: var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+
+  /* Nav */
+  nav {
+    position:sticky; top:0; z-index:100;
+    background: rgba(15,23,42,0.92); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    padding:0 24px; display:flex; justify-content:center; gap:32px;
+  }
+  nav a { color:var(--muted); padding:14px 4px; font-size:14px; transition:color .2s; }
+  nav a:hover { color:var(--text); text-decoration:none; }
+
+  .container { max-width:860px; margin:0 auto; padding:0 24px; }
+
+  /* Hero */
+  .hero { padding:80px 0 48px; text-align:center; }
+  .hero h1 { font-size:40px; font-weight:700; letter-spacing:-0.5px; }
+  .hero .tagline { font-size:18px; color:var(--muted); margin-top:12px; }
+  .hero .dual {
+    display:flex; justify-content:center; gap:16px; margin-top:20px; flex-wrap:wrap;
+  }
+  .hero .dual span {
+    background:var(--card); border:1px solid var(--border);
+    padding:6px 18px; border-radius:20px; font-size:14px;
+  }
+  .hero .dual span:first-child { border-color:var(--accent); color:var(--accent); }
+  .hero .dual span:last-child { border-color:var(--accent2); color:var(--accent2); }
+  .hero .links { margin-top:24px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .btn {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:10px 24px; border-radius:8px; font-size:14px; font-weight:500;
+    transition:all .2s; border:1px solid var(--border);
+  }
+  .btn-primary { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+  .btn-primary:hover { background:#7dd3fc; text-decoration:none; }
+  .btn-outline { color:var(--text); }
+  .btn-outline:hover { background:var(--card); text-decoration:none; }
+
+  /* Sections */
+  section { padding:64px 0; }
+  section:nth-child(even) { background:rgba(30,41,59,0.3); }
+  .section-title { font-size:26px; font-weight:700; margin-bottom:32px; }
+  .section-title span { color:var(--accent); }
+
+  /* About */
+  .about-text { font-size:16px; color:var(--muted); max-width:680px; }
+
+  /* Project Card */
+  .project-card {
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:32px; margin-bottom:24px; transition:border-color .2s;
+  }
+  .project-card:hover { border-color:var(--accent); }
+  .project-card h3 { font-size:22px; margin-bottom:8px; }
+  .project-card .tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .project-card .tags span {
+    font-size:12px; padding:3px 10px; border-radius:12px;
+    background:rgba(56,189,248,0.1); color:var(--accent);
+  }
+  .project-card .tags span.ai-tag { background:rgba(167,139,250,0.1); color:var(--accent2); }
+  .project-desc { color:var(--muted); margin-bottom:16px; font-size:15px; }
+  .project-features { list-style:none; margin-bottom:20px; }
+  .project-features li { color:var(--muted); font-size:14px; padding:4px 0; padding-left:20px; position:relative; }
+  .project-features li::before { content:'>'; position:absolute; left:0; color:var(--accent); font-family:monospace; }
+  .project-tech { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .project-tech span {
+    font-size:13px; padding:4px 12px; border-radius:6px;
+    background:rgba(255,255,255,0.05); border:1px solid var(--border);
+  }
+  .project-links { display:flex; gap:12px; }
+
+  /* Skills Grid */
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:20px; }
+  .skill-cat {
+    background:var(--card); border:1px solid var(--border); border-radius:10px; padding:24px;
+  }
+  .skill-cat h4 { font-size:16px; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .skill-cat .skills-list { display:flex; gap:6px; flex-wrap:wrap; }
+  .skill-cat .skills-list span {
+    font-size:13px; padding:4px 12px; border-radius:6px;
+    background:rgba(255,255,255,0.04); border:1px solid var(--border);
+  }
+
+  /* Contact */
+  .contact-grid { display:flex; gap:16px; flex-wrap:wrap; }
+  .contact-item {
+    flex:1; min-width:180px; background:var(--card); border:1px solid var(--border);
+    border-radius:10px; padding:20px; text-align:center;
+  }
+  .contact-item .icon { font-size:24px; margin-bottom:8px; }
+  .contact-item .label { font-size:13px; color:var(--muted); }
+
+  footer { text-align:center; padding:32px 0; color:var(--muted); font-size:13px; border-top:1px solid var(--border); }
+
+  @media (max-width:640px) {
+    .hero h1 { font-size:28px; }
+    .hero .tagline { font-size:15px; }
+    .section-title { font-size:22px; }
+    .project-card { padding:20px; }
+    nav { gap:16px; }
+    nav a { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">关于</a>
+  <a href="#projects">项目</a>
+  <a href="#skills">技能</a>
+  <a href="#contact">联系</a>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <h1>Alzz Rahel</h1>
+    <p class="tagline">用代码构建系统，用数据洞察价值</p>
+    <div class="dual">
+      <span>🔧 软件工程师</span>
+      <span>📊 AI 分析师</span>
+    </div>
+    <div class="links">
+      <a class="btn btn-primary" href="#projects">查看项目</a>
+      <a class="btn btn-outline" href="https://github.com/Alzz-Rahel" target="_blank">GitHub</a>
+      <a class="btn btn-outline" href="#" onclick="window.print()">下载简历 PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title"><span>/</span> about</h2>
+    <p class="about-text">
+      计算机相关专业应届毕业生，具备扎实的软件工程基础和数据分析能力。
+      熟悉 Java 后端开发全流程，能独立完成从数据库设计到接口开发的工作；
+      同时对数据分析和机器学习有浓厚兴趣，善于用数据驱动的方式理解问题。
+      追求代码质量，注重工程实践，持续学习中。
+    </p>
+  </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title"><span>/</span> projects</h2>
+
+    <!-- 苍穹外卖 -->
+    <div class="project-card">
+      <h3>🛵 苍穹外卖</h3>
+      <div class="tags">
+        <span>Software</span>
+        <span>全栈项目</span>
+        <span>Spring Boot</span>
+      </div>
+      <p class="project-desc">
+        一套完整的外卖点餐系统，模拟真实外卖业务场景。涵盖用户端（微信小程序点餐）、
+        商家端（后台管理）两大平台，实现从浏览菜品、下单支付到订单配送的全链路功能。
+      </p>
+
+      <h4 style="font-size:15px; margin-bottom:10px; color:var(--text);">核心功能</h4>
+      <ul class="project-features">
+        <li>员工管理：登录/登出、JWT 令牌认证、权限拦截器</li>
+        <li>菜品管理：菜品分类、菜品 CRUD、菜品状态启售/停售</li>
+        <li>套餐管理：套餐与菜品的关联管理、套餐启售停售</li>
+        <li>订单管理：订单查询、状态流转（待支付→配送中→已完成）、取消退款</li>
+        <li>用户端：微信小程序登录、浏览菜品、购物车、下单、查看订单历史</li>
+        <li>数据统计：营业额统计、销量 Top10 报表、Apache ECharts 可视化</li>
+      </ul>
+
+      <h4 style="font-size:15px; margin-bottom:10px; color:var(--text);">技术栈</h4>
+      <div class="project-tech">
+        <span>Java 8</span><span>Spring Boot</span><span>MyBatis</span>
+        <span>MySQL</span><span>Redis</span><span>JWT</span>
+        <span>Swagger/Knife4j</span><span>阿里云 OSS</span>
+        <span>WebSocket</span><span>Apache POI</span>
+        <span>微信小程序</span><span>Nginx</span>
+      </div>
+
+      <h4 style="font-size:15px; margin-bottom:10px; color:var(--text);">技术亮点</h4>
+      <ul class="project-features">
+        <li>基于 ThreadLocal + 拦截器实现请求级 token 自动解析，接口层零侵入获取当前用户</li>
+        <li>使用 Redis 缓存菜品数据，热门接口响应时间从 200ms 降至 15ms 以内</li>
+        <li>WebSocket 实现来单提醒与催单，服务端主动推送订单状态变更</li>
+        <li>Spring AOP 统一记录操作日志，无侵入式实现审计追踪</li>
+        <li>阿里云 OSS 存储菜品图片，后端签发临时上传凭证，保障存储安全</li>
+        <li>MySQL 主键采用雪花算法，分布式场景下保证 ID 唯一性</li>
+      </ul>
+
+      <div class="project-links">
+        <a class="btn btn-outline" href="https://github.com/Alzz-Rahel/sky-takeout" target="_blank">GitHub 仓库</a>
+      </div>
+    </div>
+
+    <!-- 占位：第二个项目 -->
+    <div class="project-card" style="opacity:0.6;">
+      <h3>📈 更多项目即将上线</h3>
+      <div class="tags">
+        <span class="ai-tag">AI</span>
+        <span>Coming Soon</span>
+      </div>
+      <p class="project-desc">
+        计划中的 AI 方向项目：数据分析报告 / 机器学习模型实战 / Kaggle 竞赛记录。
+        如果你对这个方向感兴趣，请联系我讨论合作。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title"><span>/</span> skills</h2>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>🔧 后端开发</h4>
+        <div class="skills-list">
+          <span>Java</span><span>Spring Boot</span><span>MyBatis</span>
+          <span>MySQL</span><span>Redis</span><span>RESTful API</span>
+          <span>JWT</span><span>Maven</span><span>Git</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>🖥️ 前端 & 工具</h4>
+        <div class="skills-list">
+          <span>HTML/CSS</span><span>JavaScript</span><span>Vue.js</span>
+          <span>微信小程序</span><span>Postman</span><span>Swagger</span>
+          <span>Linux 基础</span><span>Docker 基础</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>📊 AI & 数据</h4>
+        <div class="skills-list">
+          <span>Python</span><span>Pandas</span><span>NumPy</span>
+          <span>Matplotlib</span><span>Scikit-learn</span>
+          <span>SQL 数据分析</span><span>ECharts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title"><span>/</span> contact</h2>
+    <div class="contact-grid">
+      <a class="contact-item" href="https://github.com/Alzz-Rahel" target="_blank">
+        <div class="icon">💻</div>
+        <div class="label">GitHub<br>Alzz-Rahel</div>
+      </a>
+      <div class="contact-item">
+        <div class="icon">📧</div>
+        <div class="label">邮箱<br><!-- TODO: 填入邮箱 -->your-email@example.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">📄</div>
+        <div class="label">简历<br>点击页首按钮下载</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Alzz Rahel. Built with plain HTML & CSS.</p>
+</footer>
+
+</body>
+</html>
