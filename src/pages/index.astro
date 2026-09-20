@@ -1,0 +1,51 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const experience = await getCollection('experience');
+const projects = await getCollection('projects');
+---
+<Layout title="Alzz-Rahel | Resume">
+  <main class="max-w-3xl mx-auto py-12 px-6">
+    <header class="no-print mb-8">
+      <h1 class="text-3xl font-bold">Alzz Rahel</h1>
+      <p class="text-gray-600 italic">AI Development & Network Operations Engineering</p>
+      <div class="flex gap-4 mt-4 no-print">
+        <button class="px-4 py-2 border rounded">查看项目</button>
+        <button class="px-4 py-2 border rounded">GitHub</button>
+        <button class="px-4 py-2 border rounded" onclick="window.print()">下载简历 PDF</button>
+      </div>
+    </header>
+
+    <section class="mb-8">
+      <h2 class="text-xl font-bold mb-4 border-b pb-2">/ experience</h2>
+      <div class="space-y-6">
+        {experience.map(exp => (
+          <div class="exp-item border-l-2 border-gray-200 pl-4">
+            <h3 class="font-bold">{exp.data.title} @ {exp.data.company}</h3>
+            <p class="text-sm text-gray-500">{exp.data.startDate} - {exp.data.endDate || 'Present'}</p>
+            <ul class="list-disc ml-4 mt-2 text-sm text-gray-700">
+              {exp.data.highlights.map(h => <li>{h}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold mb-4 border-b pb-2">/ projects</h2>
+      <div class="grid gap-4">
+        {projects.sort((a,b) => a.data.order - b.data.order).map(proj => (
+          <div class="project-card p-4 border rounded hover:border-gray-400 transition-colors">
+            <h3 class="font-bold">{proj.data.title}</h3>
+            <p class="text-sm text-gray-600 mt-1">{proj.data.summary}</p>
+            <div class="flex gap-2 mt-2">
+              {proj.data.stack.map(s => <span class="bg-gray-100 text-[10px] px-2 py-1 rounded">{s}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>
